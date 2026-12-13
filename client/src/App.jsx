@@ -16,59 +16,49 @@ import IncidentCorrelations from "./pages/IncidentCorrelations";
 import IncidentCorrelationAnalytics from "./pages/IncidentCorrelationAnalytics";
 
 function App() {
-
     return (
+        <div className="min-h-screen bg-slate-950 flex flex-col md:flex-row">
 
-        <div className="min-h-screen bg-slate-950 flex">
-
+            {/* Sidebar and Mobile Navigation */}
             <Sidebar />
 
-            <div className="flex-1 min-w-0">
+            {/* Main Content */}
+            <div className="flex-1 min-w-0 w-full">
 
                 <Header />
 
-                <main className="min-h-[calc(100vh-80px)]">
+                <main className="min-h-[calc(100vh-80px)] w-full min-w-0">
 
                     <Routes>
 
-                        <Route
-                            path="/"
-                            element={<Dashboard />}
-                        />
+                        <Route path="/" element={<Dashboard />} />
 
-                        <Route
-                            path="/services"
-                            element={<Services />}
-                        />
+                        <Route path="/services" element={<Services />} />
 
-                        <Route
-                            path="/errors"
-                            element={<Errors />}
-                        />
+                        <Route path="/errors" element={<Errors />} />
 
-                        <Route
-                            path="/events"
-                            element={<Events />}
-                        />
+                        <Route path="/events" element={<Events />} />
 
-                        <Route
-                            path="/alerts"
-                            element={<Alerts />}
-                        />
+                        <Route path="/alerts" element={<Alerts />} />
+
                         <Route path="/alert-history" element={<AlertHistory />} />
+
                         <Route
-                                path="/recurring-incidents"
-                                element={<RecurringIncidents />}
-                            />
-                            <Route
-                                path="/recurring-incident-analytics"
-                                element={<RecurringIncidentAnalytics />}
-                            />
-                                                        <Route
-                                path="/incident-correlations"
-                                element={<IncidentCorrelations />}
-                            />
-                            <Route
+                            path="/recurring-incidents"
+                            element={<RecurringIncidents />}
+                        />
+
+                        <Route
+                            path="/recurring-incident-analytics"
+                            element={<RecurringIncidentAnalytics />}
+                        />
+
+                        <Route
+                            path="/incident-correlations"
+                            element={<IncidentCorrelations />}
+                        />
+
+                        <Route
                             path="/incident-correlation-analytics"
                             element={<IncidentCorrelationAnalytics />}
                         />
@@ -80,9 +70,7 @@ function App() {
             </div>
 
         </div>
-
     );
-
 }
 
 export default App;
